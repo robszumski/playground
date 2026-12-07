@@ -12,7 +12,7 @@ import {
 } from "../spicedb-common/protodefs/developer/v1/developer";
 import { createStyles, makeStyles } from "@material-ui/core/styles";
 import useMediaQuery from "@material-ui/core/useMediaQuery";
-import Editor, { DiffEditor, useMonaco } from "@monaco-editor/react";
+import Editor, { DiffEditor, loader, useMonaco } from "@monaco-editor/react";
 import lineColumn from "line-column";
 import monaco from "monaco-editor";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -33,6 +33,14 @@ import registerTupleLanguage, {
   TUPLE_LANGUAGE_NAME,
   TUPLE_THEME_NAME,
 } from "./tuplelang";
+
+// Pin the Monaco CDN version to match the locally installed monaco-editor
+// types, preventing runtime/type drift when @monaco-editor/loader updates.
+loader.config({
+  paths: {
+    vs: "https://cdn.jsdelivr.net/npm/monaco-editor@0.40.0/min/vs",
+  },
+});
 
 const useStyles = makeStyles(() =>
   createStyles({
